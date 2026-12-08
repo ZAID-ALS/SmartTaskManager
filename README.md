@@ -1,4 +1,4 @@
-v# Smart Task Manager
+# Smart Task Manager
 
 A full-stack task management application developed
 as part of my Media Informatics studies at BHT Berlin.
