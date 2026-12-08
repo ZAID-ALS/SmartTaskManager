@@ -2,26 +2,26 @@ name: Java CI with Maven
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Repository auschecken
+      - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Java 21 einrichten
+      - name: Set up Java 21
         uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Maven Build ausführen
-        run: mvn compile
+      - name: Build backend
+        run: mvn -f backend/pom.xml compile
 
-      - name: Manuelle Tests ausführen
-        run: java -cp target/classes TaskManagerManualTest
+      - name: Run backend tests
+        run: mvn -f backend/pom.xml test
